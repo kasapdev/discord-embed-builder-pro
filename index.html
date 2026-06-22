@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Design rich Discord embeds visually with a faithful live preview, markdown rendering, limit validation, and JSON import/export.">
+  <title>Discord Embed Builder â€” Web Utility Suite</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar container">
+    <a class="brand" href="https://github.com/kasapdev/web-utility-suite" aria-label="Back to Web Utility Suite">
+      <span class="logo">
+        <!-- chat/embed icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+      </span>
+      <span class="col" style="gap:0"><span>Discord Embed Builder</span><span class="sub">Web Utility Suite</span></span>
+    </a>
+    <span class="spacer"></span>
+    <span class="badge hide-sm" id="totalBadge" title="Total characters across the embed">0 / 6000</span>
+    <button class="btn btn--icon" id="resetBtn" title="Reset to defaults" aria-label="Reset embed to defaults">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+    </button>
+    <button class="btn btn--icon" data-shortcut-help title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M10 14h.01M14 14h.01M18 14h.01M8 14h8"></path></svg>
+    </button>
+    <button class="btn btn--icon" data-theme-toggle title="Toggle theme" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="builder fade-in">
+      <!-- ============ FORM COLUMN ============ -->
+      <section class="form-col" aria-label="Embed editor">
+        <div class="panel">
+          <div class="row between center" style="margin-bottom:var(--space-5)">
+            <h2 style="margin:0;font-size:1.05rem">Editor</h2>
+            <span class="badge" id="fieldsBadge">0 / 25 fields</span>
+          </div>
+
+          <!-- Author -->
+          <details class="group" open>
+            <summary>Author</summary>
+            <div class="group-body">
+              <div class="field">
+                <label for="authorName">Name <span class="lim" data-lim="authorName" data-max="256"></span></label>
+                <input type="text" id="authorName" placeholder="Author name" maxlength="300" autocomplete="off">
+              </div>
+              <div class="grid two">
+                <div class="field">
+                  <label for="authorUrl">Author URL</label>
+                  <input type="url" id="authorUrl" placeholder="https://â€¦" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="authorIcon">Author icon URL</label>
+                  <input type="url" id="authorIcon" placeholder="https://â€¦/icon.png" autocomplete="off">
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Title / body -->
+          <details class="group" open>
+            <summary>Title &amp; Body</summary>
+            <div class="group-body">
+              <div class="field">
+                <label for="title">Title <span class="lim" data-lim="title" data-max="256"></span></label>
+                <input type="text" id="title" placeholder="Embed title" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="titleUrl">Title URL</label>
+                <input type="url" id="titleUrl" placeholder="https://â€¦" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="description">Description <span class="lim" data-lim="description" data-max="4096"></span></label>
+                <textarea id="description" rows="5" placeholder="Supports **bold**, *italic*, __underline__, ~~strike~~, `code`, ```blocks```, and [links](https://â€¦)"></textarea>
+              </div>
+              <div class="field">
+                <label for="color">Accent color</label>
+                <div class="color-row">
+                  <input type="color" id="colorPicker" value="#5865f2" aria-label="Color picker">
+                  <input type="text" id="colorHex" class="mono" value="#5865F2" spellcheck="false" autocomplete="off" aria-label="Hex color value">
+                  <div class="swatches" id="swatches" aria-label="Preset colors"></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Fields -->
+          <details class="group" open>
+            <summary>Fields</summary>
+            <div class="group-body">
+              <div id="fieldList" class="field-list"></div>
+              <button class="btn btn--sm" id="addFieldBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Add field
+              </button>
+            </div>
+          </details>
+
+          <!-- Media -->
+          <details class="group">
+            <summary>Images</summary>
+            <div class="group-body">
+              <div class="field">
+                <label for="thumbnail">Thumbnail URL <span class="muted">(small, top-right)</span></label>
+                <input type="url" id="thumbnail" placeholder="https://â€¦/thumb.png" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="image">Image URL <span class="muted">(large, bottom)</span></label>
+                <input type="url" id="image" placeholder="https://â€¦/banner.png" autocomplete="off">
+              </div>
+            </div>
+          </details>
+
+          <!-- Footer -->
+          <details class="group">
+            <summary>Footer</summary>
+            <div class="group-body">
+              <div class="field">
+                <label for="footerText">Footer text <span class="lim" data-lim="footerText" data-max="2048"></span></label>
+                <input type="text" id="footerText" placeholder="Footer text" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="footerIcon">Footer icon URL</label>
+                <input type="url" id="footerIcon" placeholder="https://â€¦/icon.png" autocomplete="off">
+              </div>
+              <label class="check">
+                <span class="switch">
+                  <input type="checkbox" id="timestamp">
+                  <span class="track"></span><span class="thumb"></span>
+                </span>
+                <span>Show timestamp in footer</span>
+              </label>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ PREVIEW + JSON COLUMN ============ -->
+      <section class="preview-col" aria-label="Preview and data">
+        <div class="panel preview-panel">
+          <div class="row between center" style="margin-bottom:var(--space-4)">
+            <h2 style="margin:0;font-size:1.05rem">Live preview</h2>
+            <span class="badge badge--info">#general</span>
+          </div>
+          <!-- Discord chat surface -->
+          <div class="discord-surface" id="previewSurface">
+            <div class="dc-message">
+              <div class="dc-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19.5 12.2a7.5 7.5 0 0 0-1.6-2.1 6 6 0 0 0-2-1.2 7 7 0 0 0-1.5-.4 5 5 0 0 0-.4.8 9.6 9.6 0 0 0-2.9 0 5 5 0 0 0-.4-.8 7 7 0 0 0-1.5.4 6 6 0 0 0-2 1.2 7.5 7.5 0 0 0-1.6 2.1 9.5 9.5 0 0 0-.6 4 .2.2 0 0 0 .1.2 7.6 7.6 0 0 0 2.3 1.2.2.2 0 0 0 .2-.1l.5-.8a4.8 4.8 0 0 1-.8-.4l.2-.1a5.4 5.4 0 0 0 4.6 0l.2.1a4.8 4.8 0 0 1-.8.4l.5.8a.2.2 0 0 0 .2.1 7.6 7.6 0 0 0 2.3-1.2.2.2 0 0 0 .1-.2 9.5 9.5 0 0 0-.6-4zM9.7 14.4c-.5 0-.9-.5-.9-1s.4-1 .9-1 .9.5.9 1-.4 1-.9 1zm4.6 0c-.5 0-.9-.5-.9-1s.4-1 .9-1 .9.5.9 1-.4 1-.9 1z"></path></svg>
+              </div>
+              <div class="dc-body">
+                <div class="dc-head">
+                  <span class="dc-user">Embed Bot</span>
+                  <span class="dc-bot">APP</span>
+                  <span class="dc-time">Today at 12:00 PM</span>
+                </div>
+                <!-- the embed itself -->
+                <div class="dc-embed" id="embed">
+                  <div class="dc-embed-grid">
+                    <div class="dc-embed-content">
+                      <div class="dc-author" id="pvAuthor" hidden></div>
+                      <div class="dc-title" id="pvTitle" hidden></div>
+                      <div class="dc-desc" id="pvDesc" hidden></div>
+                      <div class="dc-fields" id="pvFields"></div>
+                    </div>
+                    <div class="dc-thumb" id="pvThumb" hidden></div>
+                  </div>
+                  <div class="dc-image" id="pvImage" hidden></div>
+                  <div class="dc-footer" id="pvFooter" hidden></div>
+                </div>
+              </div>
+            </div>
+            <div class="dc-empty" id="dcEmpty" hidden>This embed is empty. Start typing in the editor.</div>
+          </div>
+        </div>
+
+        <!-- JSON panel -->
+        <div class="panel">
+          <div class="row between center wrap gap-3" style="margin-bottom:var(--space-4)">
+            <h2 style="margin:0;font-size:1.05rem">JSON</h2>
+            <div class="segmented" role="tablist" aria-label="JSON payload format">
+              <button role="tab" id="fmtWebhook" class="is-active" aria-selected="true">Webhook payload</button>
+              <button role="tab" id="fmtBare" aria-selected="false">Bare embed</button>
+            </div>
+          </div>
+          <pre class="json-out mono" id="jsonOut" tabindex="0" aria-live="polite"></pre>
+          <div class="row wrap gap-2" style="margin-top:var(--space-4)">
+            <button class="btn btn--primary btn--sm" id="copyJsonBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+            <button class="btn btn--sm" id="downloadJsonBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+              Download
+            </button>
+            <span class="spacer flex-1"></span>
+            <button class="btn btn--sm" id="importBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>
+              Import JSON
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer container">Part of the <a href="https://github.com/kasapdev/web-utility-suite">Web Utility Suite</a> Â· MIT Licensed</footer>
+
+  <!-- ============ IMPORT MODAL ============ -->
+  <div class="modal-backdrop" id="importModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <div class="row between center" style="margin-bottom:var(--space-4)">
+        <h3 id="importTitle" style="margin:0">Import embed JSON</h3>
+        <button class="btn btn--icon btn--ghost" data-close-import aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:0">Paste a Discord embed object, a <code>{"embeds":[â€¦]}</code> webhook payload, or upload a <code>.json</code> file.</p>
+      <textarea id="importText" rows="9" class="mono" placeholder='{ "embeds": [ { "title": "Hello", "color": 5793266 } ] }' spellcheck="false"></textarea>
+      <div class="row wrap gap-2" style="margin-top:var(--space-4)">
+        <button class="btn btn--primary btn--sm" id="doImportBtn">Import</button>
+        <label class="btn btn--sm" style="cursor:pointer">
+          Upload file
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </label>
+        <span class="spacer flex-1"></span>
+        <button class="btn btn--sm btn--ghost" data-close-import>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SHORTCUTS HELP MODAL ============ -->
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="row between center" style="margin-bottom:var(--space-4)">
+        <h3 id="helpTitle" style="margin:0">Keyboard shortcuts</h3>
+        <button class="btn btn--icon btn--ghost" data-close-help aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <table class="shortcut-table">
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>âŒ˜</kbd> + <kbd>E</kbd></td><td>Copy embed JSON</td></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>âŒ˜</kbd> + <kbd>Enter</kbd></td><td>Refresh &amp; scroll to preview</td></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>âŒ˜</kbd> + <kbd>I</kbd></td><td>Open JSON import</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Show this help</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close any dialog</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
