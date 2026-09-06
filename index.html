@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090d">
   <meta name="description" content="Design rich Discord embeds visually with a faithful live preview, markdown rendering, limit validation, and JSON import/export.">
-  <title>Discord Embed Builder â€” Web Utility Suite</title>
+  <title>Discord Embed Builder — Web Utility Suite</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="css/app.css">
@@ -55,11 +55,11 @@
               <div class="grid two">
                 <div class="field">
                   <label for="authorUrl">Author URL</label>
-                  <input type="url" id="authorUrl" placeholder="https://â€¦" autocomplete="off">
+                  <input type="url" id="authorUrl" placeholder="https://…" autocomplete="off">
                 </div>
                 <div class="field">
                   <label for="authorIcon">Author icon URL</label>
-                  <input type="url" id="authorIcon" placeholder="https://â€¦/icon.png" autocomplete="off">
+                  <input type="url" id="authorIcon" placeholder="https://…/icon.png" autocomplete="off">
                 </div>
               </div>
             </div>
@@ -75,11 +75,11 @@
               </div>
               <div class="field">
                 <label for="titleUrl">Title URL</label>
-                <input type="url" id="titleUrl" placeholder="https://â€¦" autocomplete="off">
+                <input type="url" id="titleUrl" placeholder="https://…" autocomplete="off">
               </div>
               <div class="field">
                 <label for="description">Description <span class="lim" data-lim="description" data-max="4096"></span></label>
-                <textarea id="description" rows="5" placeholder="Supports **bold**, *italic*, __underline__, ~~strike~~, `code`, ```blocks```, and [links](https://â€¦)"></textarea>
+                <textarea id="description" rows="5" placeholder="Supports **bold**, *italic*, __underline__, ~~strike~~, `code`, ```blocks```, and [links](https://…)"></textarea>
               </div>
               <div class="field">
                 <label for="color">Accent color</label>
@@ -110,11 +110,11 @@
             <div class="group-body">
               <div class="field">
                 <label for="thumbnail">Thumbnail URL <span class="muted">(small, top-right)</span></label>
-                <input type="url" id="thumbnail" placeholder="https://â€¦/thumb.png" autocomplete="off">
+                <input type="url" id="thumbnail" placeholder="https://…/thumb.png" autocomplete="off">
               </div>
               <div class="field">
                 <label for="image">Image URL <span class="muted">(large, bottom)</span></label>
-                <input type="url" id="image" placeholder="https://â€¦/banner.png" autocomplete="off">
+                <input type="url" id="image" placeholder="https://…/banner.png" autocomplete="off">
               </div>
             </div>
           </details>
@@ -129,7 +129,7 @@
               </div>
               <div class="field">
                 <label for="footerIcon">Footer icon URL</label>
-                <input type="url" id="footerIcon" placeholder="https://â€¦/icon.png" autocomplete="off">
+                <input type="url" id="footerIcon" placeholder="https://…/icon.png" autocomplete="off">
               </div>
               <label class="check">
                 <span class="switch">
@@ -212,7 +212,7 @@
     </div>
   </main>
 
-  <footer class="app-footer container">Part of the <a href="https://github.com/kasapdev/web-utility-suite">Web Utility Suite</a> Â· MIT Licensed</footer>
+  <footer class="app-footer container">Part of the <a href="https://github.com/kasapdev/web-utility-suite">Web Utility Suite</a> · MIT Licensed</footer>
 
   <!-- ============ IMPORT MODAL ============ -->
   <div class="modal-backdrop" id="importModal" hidden>
@@ -223,7 +223,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
-      <p class="muted" style="font-size:13px;margin-top:0">Paste a Discord embed object, a <code>{"embeds":[â€¦]}</code> webhook payload, or upload a <code>.json</code> file.</p>
+      <p class="muted" style="font-size:13px;margin-top:0">Paste a Discord embed object, a <code>{"embeds":[…]}</code> webhook payload, or upload a <code>.json</code> file.</p>
       <textarea id="importText" rows="9" class="mono" placeholder='{ "embeds": [ { "title": "Hello", "color": 5793266 } ] }' spellcheck="false"></textarea>
       <div class="row wrap gap-2" style="margin-top:var(--space-4)">
         <button class="btn btn--primary btn--sm" id="doImportBtn">Import</button>
@@ -248,9 +248,9 @@
       </div>
       <table class="shortcut-table">
         <tbody>
-          <tr><td><kbd>Ctrl</kbd>/<kbd>âŒ˜</kbd> + <kbd>E</kbd></td><td>Copy embed JSON</td></tr>
-          <tr><td><kbd>Ctrl</kbd>/<kbd>âŒ˜</kbd> + <kbd>Enter</kbd></td><td>Refresh &amp; scroll to preview</td></tr>
-          <tr><td><kbd>Ctrl</kbd>/<kbd>âŒ˜</kbd> + <kbd>I</kbd></td><td>Open JSON import</td></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>E</kbd></td><td>Copy embed JSON</td></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></td><td>Refresh &amp; scroll to preview</td></tr>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>I</kbd></td><td>Open JSON import</td></tr>
           <tr><td><kbd>?</kbd></td><td>Show this help</td></tr>
           <tr><td><kbd>Esc</kbd></td><td>Close any dialog</td></tr>
         </tbody>
